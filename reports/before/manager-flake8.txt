@@ -1,0 +1,31 @@
+src/ru/hse/client/AccountManager.py:1:1: F401 'atexit' imported but unused
+src/ru/hse/client/AccountManager.py:2:1: F401 'threading' imported but unused
+src/ru/hse/client/AccountManager.py:4:1: F401 'collections' imported but unused
+src/ru/hse/client/AccountManager.py:5:1: F401 'typing.Dict' imported but unused
+src/ru/hse/client/AccountManager.py:14:1: F811 redefinition of unused 'Lock' from line 3
+src/ru/hse/client/AccountManager.py:19:80: E501 line too long (93 > 79 characters)
+src/ru/hse/client/AccountManager.py:32:80: E501 line too long (87 > 79 characters)
+src/ru/hse/client/AccountManager.py:34:80: E501 line too long (97 > 79 characters)
+src/ru/hse/client/AccountManager.py:36:80: E501 line too long (93 > 79 characters)
+src/ru/hse/client/AccountManager.py:42:80: E501 line too long (112 > 79 characters)
+src/ru/hse/client/AccountManager.py:48:80: E501 line too long (120 > 79 characters)
+src/ru/hse/client/AccountManager.py:65:80: E501 line too long (115 > 79 characters)
+src/ru/hse/client/AccountManager.py:70:80: E501 line too long (112 > 79 characters)
+src/ru/hse/client/AccountManager.py:76:80: E501 line too long (153 > 79 characters)
+src/ru/hse/client/AccountManager.py:88:59: E225 missing whitespace around operator
+src/ru/hse/client/AccountManager.py:94:80: E501 line too long (115 > 79 characters)
+src/ru/hse/client/AccountManager.py:102:80: E501 line too long (82 > 79 characters)
+src/ru/hse/client/AccountManager.py:106:80: E501 line too long (86 > 79 characters)
+src/ru/hse/client/AccountManager.py:114:80: E501 line too long (102 > 79 characters)
+src/ru/hse/client/AccountManager.py:115:80: E501 line too long (90 > 79 characters)
+src/ru/hse/client/AccountManager.py:126:80: E501 line too long (86 > 79 characters)
+src/ru/hse/client/AccountManager.py:135:80: E501 line too long (102 > 79 characters)
+src/ru/hse/client/AccountManager.py:136:80: E501 line too long (90 > 79 characters)
+src/ru/hse/client/AccountManager.py:142:80: E501 line too long (98 > 79 characters)
+src/ru/hse/client/AccountManager.py:151:80: E501 line too long (98 > 79 characters)
+src/ru/hse/client/AccountManager.py:155:80: E501 line too long (112 > 79 characters)
+src/ru/hse/client/AccountManager.py:159:80: E501 line too long (109 > 79 characters)
+src/ru/hse/client/AccountManager.py:174:80: E501 line too long (121 > 79 characters)
+src/ru/hse/client/AccountManager.py:183:80: E501 line too long (84 > 79 characters)
+
+Exit code: 1
