@@ -69,7 +69,7 @@ $ bandit -r src
 [main]	INFO	cli include tests: None
 [main]	INFO	cli exclude tests: None
 [main]	INFO	running on Python 3.12.13
-Run started:2026-12-13 17:21:19.027957+00:00
+Run started:2026-12-13 17:43:11.152814+00:00
 
 Test results:
 	No issues identified.
@@ -106,13 +106,13 @@ $ bandit -r tests -c bandit-tests.yaml
 [main]	INFO	cli exclude tests: None
 [main]	INFO	using config: bandit-tests.yaml
 [main]	INFO	running on Python 3.12.13
-Run started:2026-12-13 17:21:19.200223+00:00
+Run started:2026-12-13 17:43:11.306323+00:00
 
 Test results:
 	No issues identified.
 
 Code scanned:
-	Total lines of code: 1310
+	Total lines of code: 1312
 	Total lines skipped (#nosec): 0
 	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 2
 
@@ -234,7 +234,7 @@ tests/test_regressions.py::test_malformed_response[0|2|!] PASSED         [ 97%]
 tests/test_regressions.py::test_withdraw_returns_server_response PASSED  [ 98%]
 tests/test_regressions.py::test_ping_retries_after_failure PASSED        [100%]
 
-============================== 87 passed in 1.44s ==============================
+============================== 87 passed in 1.29s ==============================
 
 ```
 

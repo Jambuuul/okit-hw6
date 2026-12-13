@@ -29,19 +29,21 @@ def server_url(tmp_path_factory):
         probe.bind(("127.0.0.1", 0))
         port = probe.getsockname()[1]
 
-    with Popen(  # nosec B603
-        [java, "-jar", str(jar), str(port)], cwd=work_dir, stdin=PIPE
-    ) as process:
+    log = work_dir / "server.log"
+    ready = f"Server is running on http://localhost:{port}"
+    with log.open("wb") as output:
+        server = Popen(  # nosec B603
+            [java, "-jar", str(jar), str(port)], cwd=work_dir, stdin=PIPE, stdout=output
+        )
+    with server as process:
         try:
             deadline = time.monotonic() + 12
             while time.monotonic() < deadline:
                 if process.poll() is not None:
                     pytest.fail(f"Server exited with code {process.returncode}")
-                try:
-                    with socket.create_connection(("127.0.0.1", port), timeout=0.3):
-                        break
-                except OSError:
-                    time.sleep(0.1)
+                if ready in log.read_text(encoding="utf-8", errors="replace"):
+                    break
+                time.sleep(0.1)
             else:
                 pytest.fail("Server did not start in 12 seconds")
             yield f"http://127.0.0.1:{port}"
