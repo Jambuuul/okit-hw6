@@ -141,12 +141,11 @@ def test_malformed_response(message):
 
 
 @patch("ru.hse.client.ApiClient.requests.post", autospec=True)
-@pytest.mark.parametrize("parameter", ["amount", "balance"])
-def test_deposit_sends_amount(post, parameter):
+def test_deposit_sends_amount(post):
     post.return_value.text = "2"
     api = ApiClient("http://localhost:7000")
 
-    result = api.deposit("alice", 0, **{parameter: 25.0})
+    result = api.deposit("alice", 0, amount=25.0)
 
     assert result.code == OperationResponse.NOT_LOGGED
     post.assert_called_once_with(
@@ -161,7 +160,7 @@ def test_withdraw_returns_server_response(post):
     post.return_value.text = "2"
     api = ApiClient("http://localhost:7000")
 
-    result = api.withdraw("alice", 0, 25.0)
+    result = api.withdraw("alice", 0, amount=25.0)
 
     assert result.code == OperationResponse.NOT_LOGGED
     post.assert_called_once_with(

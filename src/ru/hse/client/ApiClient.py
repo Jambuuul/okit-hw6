@@ -24,25 +24,12 @@ class ApiClient(IAccountDataSource, IAuthorizationSource):
         except requests.RequestException as error:
             return OperationResponse(OperationResponse.UNDEFINED_ERROR, str(error))
 
-    def withdraw(self, login: str, session: int, balance: float) -> OperationResponse:
+    def withdraw(self, login: str, session: int, amount: float) -> OperationResponse:
         return self._post(
-            "/account/withdraw", {"login": login, "session": session, "amount": balance}
+            "/account/withdraw", {"login": login, "session": session, "amount": amount}
         )
 
-    def deposit(
-        self,
-        login: str,
-        session: int,
-        balance: float | None = None,
-        *,
-        amount: float | None = None,
-    ) -> OperationResponse:
-        if balance is not None and amount is not None:
-            raise TypeError("Pass either balance or amount, not both")
-        if amount is None:
-            amount = balance
-        if amount is None:
-            raise TypeError("Missing deposit amount")
+    def deposit(self, login: str, session: int, amount: float) -> OperationResponse:
         return self._post(
             "/account/deposit", {"login": login, "session": session, "amount": amount}
         )
