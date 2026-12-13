@@ -26,7 +26,7 @@ class Account:
         if response.code == OperationResponse.NOT_LOGGED:
             return OperationResponse.NOT_LOGGED_RESPONSE
         if response.code == OperationResponse.INCORRECT_SESSION:
-            return OperationResponse.INCORRECT_SESSION_RESPONSE
+            return OperationResponse(OperationResponse.INCORRECT_SESSION)
         if response.code == OperationResponse.UNDEFINED_ERROR:
             return response
         if not isinstance(response.body, float):
@@ -37,7 +37,7 @@ class Account:
             else (OperationResponse.SUCCEED,)
         )
         if response.code in allowed:
-            return response
+            return OperationResponse(response.code, response.body)
         return OperationResponse(OperationResponse.INCORRECT_RESPONSE, response)
 
     def withdraw(self, amount: float) -> OperationResponse:

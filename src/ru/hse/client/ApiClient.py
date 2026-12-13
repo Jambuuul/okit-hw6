@@ -29,9 +29,22 @@ class ApiClient(IAccountDataSource, IAuthorizationSource):
             "/account/withdraw", {"login": login, "session": session, "amount": balance}
         )
 
-    def deposit(self, login: str, session: int, balance: float) -> OperationResponse:
+    def deposit(
+        self,
+        login: str,
+        session: int,
+        balance: float | None = None,
+        *,
+        amount: float | None = None,
+    ) -> OperationResponse:
+        if balance is not None and amount is not None:
+            raise TypeError("Pass either balance or amount, not both")
+        if amount is None:
+            amount = balance
+        if amount is None:
+            raise TypeError("Missing deposit amount")
         return self._post(
-            "/account/deposit", {"login": login, "session": session, "amount": balance}
+            "/account/deposit", {"login": login, "session": session, "amount": amount}
         )
 
     def get_balance(self, login: str, session: int) -> OperationResponse:

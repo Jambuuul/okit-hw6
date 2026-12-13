@@ -29,9 +29,11 @@ class AccountManager:
         self, auth_source: IAuthorizationSource, data_source: IAccountDataSource
     ) -> None:
         if hasattr(self, "server_auth_data"):
-            raise OperationException(OperationResponse.ALREADY_INITIATED_RESPONSE)
+            raise OperationException(
+                OperationResponse(OperationResponse.ALREADY_INITIATED)
+            )
         if auth_source is None or data_source is None:
-            raise OperationException(OperationResponse.NULL_ARGUMENT_EXCEPTION)
+            raise OperationException(OperationResponse(OperationResponse.NULL_ARGUMENT))
         self.server_auth_data = auth_source
         self.server_accounts_data = data_source
 
@@ -39,13 +41,15 @@ class AccountManager:
         encoded = self.get_encoded_password(password)
         if not login or encoded is None:
             self.register_exception(
-                OperationException(OperationResponse.NULL_ARGUMENT_EXCEPTION)
+                OperationException(OperationResponse(OperationResponse.NULL_ARGUMENT))
             )
             return None
         with self.accounts_lock:
             if login in self.active_accounts:
                 self.register_exception(
-                    OperationException(OperationResponse.ALREADY_INITIATED_RESPONSE)
+                    OperationException(
+                        OperationResponse(OperationResponse.ALREADY_INITIATED)
+                    )
                 )
                 return None
             return self._save_account(login, self.call_register(login, encoded))
@@ -54,7 +58,7 @@ class AccountManager:
         encoded = self.get_encoded_password(password)
         if not login or encoded is None:
             self.register_exception(
-                OperationException(OperationResponse.NULL_ARGUMENT_EXCEPTION)
+                OperationException(OperationResponse(OperationResponse.NULL_ARGUMENT))
             )
             return None
         with self.accounts_lock:
@@ -114,7 +118,7 @@ class AccountManager:
     def call_logout(self, account: Account) -> OperationResponse:
         session = account.get_active_session()
         if session is None:
-            return OperationResponse.NOT_LOGGED_RESPONSE
+            return OperationResponse(OperationResponse.NOT_LOGGED)
         response = self.server_auth_data.logout(account.get_login(), session)
         if response.code in (
             OperationResponse.SUCCEED,
@@ -129,7 +133,7 @@ class AccountManager:
     def logout(self, account: Account | None) -> bool:
         if account is None or not account.get_login():
             self.register_exception(
-                OperationException(OperationResponse.NULL_ARGUMENT_EXCEPTION)
+                OperationException(OperationResponse(OperationResponse.NULL_ARGUMENT))
             )
             return False
         with self.accounts_lock:
@@ -137,12 +141,14 @@ class AccountManager:
             active = self.active_accounts.get(login)
             if active is None:
                 self.register_exception(
-                    OperationException(OperationResponse.NOT_LOGGED_RESPONSE)
+                    OperationException(OperationResponse(OperationResponse.NOT_LOGGED))
                 )
                 return False
             if account.get_active_session() != active.get_active_session():
                 self.register_exception(
-                    OperationException(OperationResponse.INCORRECT_SESSION_RESPONSE)
+                    OperationException(
+                        OperationResponse(OperationResponse.INCORRECT_SESSION)
+                    )
                 )
                 return False
             response = self.call_logout(active)

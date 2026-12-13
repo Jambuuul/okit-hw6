@@ -90,6 +90,20 @@ def test_logout_with_wrong_session_keeps_active_account(auth, data):
     auth.logout.assert_not_called()
 
 
+def test_login_errors_are_independent(auth, data):
+    first = AccountManager(auth, data)
+    second = AccountManager(auth, data)
+    first.login("", token_hex(8))
+    (previous,) = first.get_exceptions()
+
+    second.login("", token_hex(8))
+
+    (current,) = second.get_exceptions()
+    assert current.response.code == OperationResponse.NULL_ARGUMENT
+    assert current.response is not previous.response
+    auth.login.assert_not_called()
+
+
 def test_deposit_incorrect_session(data):
     data.deposit.return_value = OperationResponse(OperationResponse.INCORRECT_SESSION)
     account = Account("alice")
@@ -124,6 +138,22 @@ def test_malformed_response(message):
 
     assert response.code == OperationResponse.UNDEFINED_ERROR
     assert response.body == message
+
+
+@patch("ru.hse.client.ApiClient.requests.post", autospec=True)
+@pytest.mark.parametrize("parameter", ["amount", "balance"])
+def test_deposit_sends_amount(post, parameter):
+    post.return_value.text = "2"
+    api = ApiClient("http://localhost:7000")
+
+    result = api.deposit("alice", 0, **{parameter: 25.0})
+
+    assert result.code == OperationResponse.NOT_LOGGED
+    post.assert_called_once_with(
+        "http://localhost:7000/account/deposit",
+        json={"login": "alice", "session": 0, "amount": 25.0},
+        timeout=10,
+    )
 
 
 @patch("ru.hse.client.ApiClient.requests.post", autospec=True)
